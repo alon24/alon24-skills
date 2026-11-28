@@ -5,7 +5,7 @@ description: Design and check 3D-printable model kits for Orca Slicer (multi-pla
 
 # Printable model kits
 
-Lessons from the 1:24 Civic Type R and Porsche 911 GT3 RS kits (Snapmaker U1, Orca Slicer, Nov 2026).
+Lessons from 1:24 scale car-model kits (Orca Slicer, multi-material PETG/TPU/PLA).
 Most of the failed test prints could have been caught in the slicer first.
 
 **Golden rule: no file goes to the printer until it passes the guards and the [pre-print checklist](references/preprint-checklist.md).**

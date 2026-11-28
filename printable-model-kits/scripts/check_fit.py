@@ -17,7 +17,7 @@ Rules (each PASS / CHECK / FAIL, like the other guards):
               WITHOUT its ribs (rules 1-4 run on that), and every rib must actually reach the wall when seated, by
               less than --max-bite mm (a rib that misses gives no grip; one that bites too deep won't go in)
 Usage with ribs: --insert insert_core.stl --crush insert_ribs.stl
-Written after the GT3 RS louvre inserts (Nov 2026): a flange that hit the test piece's walls and a 0.12 mm gap
+Written after a car-kit's louvre inserts: a flange that hit the test piece's walls and a 0.12 mm gap
 were both visible in the model and would have been caught here before printing.
 """
 import argparse, sys

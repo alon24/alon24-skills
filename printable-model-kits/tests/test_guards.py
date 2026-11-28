@@ -112,7 +112,7 @@ CASES_GCODE = [
     ("bed too hot for PLA support", gcode("hot.gcode", lambda b: layers([("Body", 0, 40, 1)], b), bed=(75, 75)), 0, "bed above 70"),
 ]
 def toolchange_markers(bed):
-    """real GT3 RS body slice (2026-11-27): PETG body + PLA support, plus Orca's empty type markers after tool changes
+    """real car-body slice: PETG body + PLA support, plus Orca's empty type markers after tool changes
     (PLA 'Inner wall' with only an unretract) and ooze-prevention standby temperatures. Must not FAIL."""
     out = layers([("Body", 0, 40, 1)], bed)
     out += ["M104 T0 S90", "M104 T0 S150", "M109 T0 S240",
@@ -131,7 +131,7 @@ def fit_case(name, gap=0.2, keyed=True, blocker=False, bite=None):
         return mf.CrossSection([np.array(pts)])
     cut = 2.0 if keyed else 0.0
     plate = mf.Manifold.cube([30, 30, 2]).translate([-15, -15, 10]) - mf.Manifold.extrude(rect(10, 6, cut).offset(gap, mf.JoinType.Miter), 4).translate([0, 0, 9])
-    if blocker:   # a rib under the plate that the flange would hit on the way up (the GT3 RS test-piece wall)
+    if blocker:   # a rib under the plate that the flange would hit on the way up (the test-piece wall)
         plate = plate + mf.Manifold.cube([1.5, 20, 6]).translate([6.0, -10, 4])
     ins = mf.Manifold.extrude(rect(10, 6, cut), 3).translate([0, 0, 9]) + mf.Manifold.extrude(rect(10, 6, cut).offset(1.6, mf.JoinType.Round), 1).translate([0, 0, 8])
     out, items = [], [("part", plate), ("ins", ins)]
