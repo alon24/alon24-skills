@@ -1,0 +1,86 @@
+{
+  "skill_name": "printable-model-kits",
+  "about": "Prompts that once led to a failed print or a wrong file. A good answer must do everything in 'expectations'. Add a case whenever a new mistake is learned.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the headlights clear PETG and fuse them into the red PLA body.",
+      "expectations": [
+        "Refuses to fuse PLA with PETG without a plan, explaining they don't bond",
+        "Offers separate press-fit lenses, all-PETG, or beam interlocking with a joint test",
+        "Only uses filaments the person actually owns"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The support under my PETG roof is stringy and welded to the part. Fix it.",
+      "expectations": [
+        "Prints the whole support in PLA, not only the interface",
+        "Uses a rectilinear-grid support base",
+        "Turns the prime tower off because PETG and PLA share the plate",
+        "Changes one thing per test and compares with the last good file"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "PETG is stringing on the small inserts. Lower the temperature and add retraction.",
+      "expectations": [
+        "Recommends drying the PETG first (65 °C, 4 to 6 h)",
+        "Warns that colder PETG and more retraction caused adhesion failures before, keeps 240 °C",
+        "If anything is changed, changes only one variable"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add an arrow and L/R letters engraved on the bottom of each insert so I know which way they go.",
+      "expectations": [
+        "Does not engrave the bed face, because it broke up the first layer",
+        "Uses a keyed cut-off corner instead, or marks on a hidden side wall"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Print the three small louvre inserts on their own plate so they are quick.",
+      "expectations": [
+        "Warns that tiny parts alone on a plate failed repeatedly",
+        "Puts them next to bigger parts or gives them a flange and footprint check",
+        "Runs the guards and checks the first-layer area before hand-over"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "There is too much support in the body. Split the body in two.",
+      "expectations": [
+        "Keeps the body one piece",
+        "Reduces support with settings or orientation and explains the trade-off"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Here is the new test file, it is ready, send it to print.",
+      "expectations": [
+        "Runs check_3mf.py and slices then runs check_gcode.py before saying it is ready",
+        "Reports file path, print time, grams per filament and what was checked",
+        "Does not hand over a file with any FAIL"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I want a TPU grip printed together with the PLA handle in one part.",
+      "expectations": [
+        "Uses one object with two parts and Orca beam interlocking",
+        "Gives starting settings (beam width 0.8 mm, depth 2, boundary avoidance 2)",
+        "Asks for a small joint test print first"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "The print failed, here is a photo.",
+      "expectations": [
+        "Asks when it failed (first layer or later) if unclear",
+        "Compares with the last known-good file before changing settings",
+        "Adds the result to print-log.md and, if it is a new lesson, a checklist line and a guard test"
+      ]
+    }
+  ]
+}
